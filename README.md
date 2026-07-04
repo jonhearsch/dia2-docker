@@ -1,6 +1,6 @@
 # dia2-docker
 
-Auto-built Docker image for [Dia2 TTS](https://github.com/nari-labs/dia2) by Nari Labs — a 2B streaming text-to-dialogue model with voice cloning. Targets NVIDIA GPUs with CUDA 12.8+ (RTX 3060 supported).
+Auto-built Docker image for [Dia2 TTS](https://github.com/nari-labs/dia2) by Nari Labs — a 2B streaming text-to-dialogue model with voice cloning. Targets NVIDIA GPUs with CUDA 12.8+.
 
 ## What is Dia2?
 
@@ -17,26 +17,17 @@ Example script:
 [S1] Right? The voice cloning is insane.
 ```
 
-## Unraid setup
+## Quick start
 
-**Prerequisites:** Nvidia GPU plugin + CUDA 12.8 driver (590+).
+**Prerequisites:** CUDA 12.8+ capable driver.
 
 ```bash
-mkdir -p /mnt/user/appdata/dia2/{hf-cache,outputs}
 docker compose up -d
 ```
 
-Open: `http://UNRAID-IP:7862`
+Open: `http://localhost:7862`
 
 First run downloads Dia2-2B from HuggingFace (~4GB) — takes a few minutes. Subsequent starts are instant.
-
-## Port layout (all three TTS/image containers)
-
-| Service | Port |
-|---------|------|
-| SD WebUI Forge | 7860 |
-| Dia1 TTS | 7861 |
-| **Dia2 TTS** | **7862** |
 
 ## Volume mounts
 
