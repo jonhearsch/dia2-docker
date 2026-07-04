@@ -1,0 +1,37 @@
+services:
+  dia2:
+    image: ghcr.io/jonhearsch/dia2:latest
+    container_name: dia2-tts
+    restart: unless-stopped
+    ports:
+      - "7862:7860"    # 7862 to avoid conflict with Forge (7860) and Dia1 (7861)
+    volumes:
+      # HuggingFace model cache — Dia2-2B is ~4GB, keep it across rebuilds
+      - /mnt/user/appdata/dia2/hf-cache:/data/hf-cache
+      - /mnt/user/appdata/dia2/outputs:/data/outputs
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      - HF_HOME=/data/hf-cache
+      - DIA2_DEFAULT_REPO=nari-labs/Dia2-2B
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  watchtower:
+    image: containrrr/watchtower
+    container_name: watchtower-dia2
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - WATCHTOWER_POLL_INTERVAL=3600
+      - WATCHTOWER_CLEANUP=true
+      - WATCHTOWER_SCOPE=dia2
+    command: --scope dia2
+    labels:
+      - "com.centurylinklabs.watchtower.scope=dia2"
